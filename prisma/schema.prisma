@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql" // set from DB_PROVIDER by scripts/use-db.mjs: mysql | postgresql
+}
+
+// Sign-ups from the "Request Early Access / Notify Me" form on /apps.
+model EarlyAccessRequest {
+  id        String   @id @default(cuid())
+  email     String
+  appName   String
+  platform  String
+  createdAt DateTime @default(now())
+
+  @@unique([email, appName])
+  @@index([appName])
+}
+
+// Messages from the enquiry form (/contact and the "Enquire" buttons).
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  topic     String
+  company   String?
+  message   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}

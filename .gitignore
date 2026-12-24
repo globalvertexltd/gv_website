@@ -39,3 +39,40 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# env (keep the template)
+!.env.example
+
+# generated prisma client
+/src/generated/
+
+# ---------------------------------------------------------------
+# Production / server
+# ---------------------------------------------------------------
+# All env files are ignored above (.env*), including .env.production on the server.
+# TLS certificates and keys (Let's Encrypt / certbot)
+*.key
+*.crt
+/certbot/
+/letsencrypt/
+# Database dumps and backups (prisma/migrations/*.sql stay tracked)
+/backups/
+*.dump
+*.sql.gz
+# Local docker overrides
+docker-compose.override.yml
+
+# ---------------------------------------------------------------
+# Editors, OS and tools
+# ---------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+Thumbs.db
+Desktop.ini
+*.log
+# Claude Code personal settings (shared .claude/settings.json stays tracked)
+.claude/settings.local.json
