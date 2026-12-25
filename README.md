@@ -147,7 +147,7 @@ npm run db:migrate    # creates tables in the new database
 ### Option A: OVH server with Docker + Nginx
 ```bash
 # on the server
-git clone <repo> && cd <repo>
+git clone https://github.com/globalvertexltd/gv_website.git && cd gv_website
 cp .env.example .env.production && nano .env.production   # real values, DB host = "db"
 docker compose up -d --build
 docker compose run --rm migrate      # applies prisma migrations
