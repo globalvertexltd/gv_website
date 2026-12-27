@@ -10,8 +10,8 @@ const isDev = process.env.NODE_ENV === "development";
  *   no plugins, no third-party script/style/font/image hosts, no framing, no foreign form posts
  *   or fetches.
  * - 'unsafe-eval' is only needed by React in development.
- * - Add `upgrade-insecure-requests` (and HSTS) once nginx serves HTTPS; adding it while the
- *   site is still served over plain HTTP would break every asset request.
+ * - No `upgrade-insecure-requests`: nginx already redirects to HTTPS and sets HSTS, and adding it
+ *   here would break asset requests when the build is tested over plain HTTP.
  */
 const contentSecurityPolicy = [
   "default-src 'self'",

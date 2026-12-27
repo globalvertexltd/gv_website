@@ -45,7 +45,7 @@ Follow Next.js App Router conventions strictly. Static assets live in `public/`;
 │   ├── schema.prisma           # Data models; provider line set by scripts/use-db.mjs
 │   └── migrations/             # Generated SQL migrations (commit these)
 ├── scripts/use-db.mjs          # Switches the Prisma provider from DB_PROVIDER
-├── docker/nginx.conf           # Reverse proxy config for the OVH server
+├── docker/                     # nginx.conf (HTTPS site), nginx.bootstrap.conf (before the first certificate), nginx-start.sh
 ├── src/
 │   ├── app/
 │   │   ├── (marketing)/        # Public pages: /, /apps, /websites, /saas, /retail, /privacy, /terms (+ header/footer layout)
@@ -69,6 +69,7 @@ Follow Next.js App Router conventions strictly. Static assets live in `public/`;
 │   │   ├── site.ts             # siteUrl, company details (No. 16732736, address, email), PROJECT_STATUS, nav links
 │   │   ├── zod.ts              # Zod with jitless config; import z from here
 │   │   ├── submitSafely.ts     # Wraps form Server Actions: 429 / network errors become a form error, not the error page
+│   │   ├── mail.ts             # sendToInbox: enquiry emails over SMTP (Gmail, STARTTLS)
 │   │   ├── db.ts  env.ts  utils.ts
 │   └── types/index.ts
 ├── prisma.config.ts  next.config.ts  Dockerfile  docker-compose.yml
@@ -107,8 +108,10 @@ Must render cleanly at 360px+, 768px+ and 1280px+ with zero horizontal overflow.
 - Validate every Server Action and route handler input with Zod before touching the database.
 - Public forms (contact/enquiry, early access) have no session; they use Zod, a honeypot field and generic error messages.
 - Form rate limiting is in `docker/nginx.conf`: POST requests (Server Actions) are limited to ~5 per minute per IP (429 above that); GET is never limited. Forms wrap their action with `submitSafely` so a 429 shows a "please wait" toast. nginx must forward `Host $http_host` and `X-Forwarded-Host $http_host`, or Next.js rejects Server Actions whose Origin includes a port.
+- Enquiries are saved first, then emailed; an email failure is logged and never shown to the visitor.
+- nginx trusts `CF-Connecting-IP` only from Cloudflare's ranges, so the limit applies per visitor. nginx also handles HTTPS, HSTS and the www/HTTP redirects.
 - Return generic error messages to the client; log details on the server.
-- Security headers, including the Content Security Policy, are set in `next.config.ts`. The CSP uses the "without nonces" setup so pages stay static; keep new code free of third-party script/style/font hosts or add them to the CSP deliberately. Add `upgrade-insecure-requests` and HSTS only once nginx serves HTTPS.
+- Security headers, including the Content Security Policy, are set in `next.config.ts`. The CSP uses the "without nonces" setup so pages stay static; keep new code free of third-party script/style/font hosts or add them to the CSP deliberately.
 
 ## 8. Commands
 ```bash

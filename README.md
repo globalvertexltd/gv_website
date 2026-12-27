@@ -10,7 +10,7 @@ The database stores two things:
 - **Enquiries** (`ContactMessage` table) from the `/contact` page and every "Enquire About a Project" / "App Support" button.
 - **Early-access sign-ups** (`EarlyAccessRequest` table) from the "Notify Me" buttons on the apps, SaaS and retail pages.
 
-Read them with `npm run db:studio` (opens a browser view of the tables). Nothing is emailed yet; see section 7. It is **MySQL by default** and can be switched to **PostgreSQL** or **Supabase** with one setting.
+Read them with `npm run db:studio` (opens a browser view of the tables). Enquiries are also emailed to `CONTACT_TO` when the SMTP settings are filled in; early-access sign-ups are not. It is **MySQL by default** and can be switched to **PostgreSQL** or **Supabase** with one setting.
 
 ---
 
@@ -96,10 +96,10 @@ NEXT_PUBLIC_SITE_URL="http://localhost:3000"
 2. Add it to `.env.example` with an empty or dummy value.
 3. Add it to the schema in `src/lib/env.ts` so the app fails fast if it is missing.
 4. Use it in server code via `getEnv().MY_API_KEY` from `@/lib/env`.
-5. Add it to the production environment (server `.env.production` or Vercel project settings).
+5. Add it to the production environment (`.env` on the server plus the `environment` list in `docker-compose.yml`, or Vercel project settings).
 
 ### Production secrets
-- **OVH / Docker:** put them in `.env.production` on the server (next to `docker-compose.yml`, `chmod 600`, not in Git).
+- **OVH / Docker:** put them in `.env` on the server (next to `docker-compose.yml`, `chmod 600`, not in Git).
 - **Vercel:** Project > Settings > Environment Variables, separately for Preview and Production.
 
 ---
@@ -145,17 +145,31 @@ npm run db:migrate    # creates tables in the new database
 ## 6. Deployment
 
 ### Option A: OVH server with Docker + Nginx
-```bash
-# on the server
-git clone https://github.com/globalvertexltd/gv_website.git && cd gv_website
-cp .env.example .env.production && nano .env.production   # real values, DB host = "db"
-docker compose up -d --build
-docker compose run --rm migrate      # applies prisma migrations
-```
-Put the MySQL container passwords (`MYSQL_PASSWORD`, `MYSQL_ROOT_PASSWORD`) in a `.env` file next to `docker-compose.yml`, and app settings in `.env.production`. Inside Docker the database host is `db`, e.g. `mysql://app_user:PASSWORD@db:3306/app_db`. Both files are git-ignored; `chmod 600` them.
+Visitors reach Cloudflare, which connects to nginx on the server over HTTPS, which passes requests to the app.
 
-Nginx (`docker/nginx.conf`) proxies port 80/443 to the app on port 3000. Use Certbot for HTTPS.
-If the server already runs Nginx on the host, drop the `nginx` service, publish the app as `127.0.0.1:3000:3000` and put the `location /` block in the host's site config.
+**First deployment**
+```bash
+git clone https://github.com/globalvertexltd/gv_website.git && cd gv_website
+nano .env && chmod 600 .env          # see "Production server" in .env.example
+docker compose up -d --build         # until a certificate exists, nginx only answers Let's Encrypt
+docker compose run --rm migrate      # creates the tables
+
+# Once the DNS A records for @ and www point at this server:
+docker compose run --rm --entrypoint certbot certbot certonly --webroot -w /var/www/certbot \
+  --cert-name globalvertex.co.uk -d globalvertex.co.uk -d www.globalvertex.co.uk \
+  --email globalvertexltd@gmail.com --agree-tos --no-eff-email
+```
+nginx switches to HTTPS within a minute (`docker/nginx-start.sh`). Then set Cloudflare to **Proxied** with SSL/TLS mode **Full (strict)**. The `certbot` service renews the certificate and nginx picks up the new one by itself.
+
+**Updates**
+```bash
+git pull
+docker compose --profile tools build
+docker compose run --rm migrate
+docker compose up -d
+```
+
+The database has no published port, so only the other containers can reach it. Add an `A` record only, not `AAAA`: over IPv6, Docker hides the real visitor address from nginx.
 
 ### Option B: Vercel
 1. Import the Git repo in Vercel.
@@ -168,5 +182,5 @@ If the server already runs Nginx on the host, drop the `nginx` service, publish 
 ## 7. Before going live
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 - Have the Privacy Policy and Terms reviewed by a solicitor. The website-development and SaaS sections (and the retention periods in Privacy section 9) are reasonable starting points, not legal advice.
-- Decide how you want to be told about new enquiries. They are saved to the database only; adding an email notification (e.g. with Resend) is a small change to `src/features/contact/actions.ts`.
+- Set up regular database backups (`mysqldump` from the `db` container, copied off the server).
 - When an app, site or product launches, change `PROJECT_STATUS` in `src/lib/site.ts` (or give that item its own status).

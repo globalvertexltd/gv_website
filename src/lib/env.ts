@@ -6,6 +6,12 @@ const schema = z.object({
   DB_PROVIDER: z.enum(["mysql", "postgresql", "supabase"]).default("mysql"),
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   DIRECT_URL: z.string().optional(),
+  // Enquiry notifications. Optional: without them enquiries are only saved to the database.
+  SMTP_HOST: z.string().default("smtp.gmail.com"),
+  SMTP_PORT: z.coerce.number().int().default(587),
+  SMTP_USER: z.string().optional(),
+  SMTP_PASSWORD: z.string().optional(),
+  CONTACT_TO: z.string().optional(), // defaults to SMTP_USER
   NEXT_PUBLIC_SITE_URL: z.string().default("http://localhost:3000"),
 });
 
