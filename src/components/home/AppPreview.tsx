@@ -3,11 +3,11 @@ import { AppIcon } from "@/features/apps/components/AppIcon";
 import { apps } from "@/features/apps/data";
 
 /**
- * Minimal phone mockup of the first app (Number Ninjas) for the hero.
+ * Minimal phone mockup of the Number Ninjas app for the hero.
  * Pure HTML/CSS, so it stays sharp and needs no image files.
  */
 export function AppPreview() {
-  const app = apps[0];
+  const app = apps.find((a) => a.id === "number-ninjas") ?? apps[0];
   const answers = [54, 56, 48, 63];
 
   return (

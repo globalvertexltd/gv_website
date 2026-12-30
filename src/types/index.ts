@@ -1,4 +1,4 @@
-export type AppCategory = "Education & Games" | "Health & Fitness" | "Communication";
+export type AppCategory = "Productivity" | "Education & Games" | "Health & Fitness" | "Communication";
 
 export type MobileApp = {
   id: string;
@@ -8,9 +8,15 @@ export type MobileApp = {
   description: string;
   /** Tailwind gradient stops for the icon tile, e.g. "from-amber-500 to-orange-600" */
   gradient: string;
-  icon: "star" | "pulse" | "chat";
+  icon: "bell" | "star" | "pulse" | "chat";
   /** Optional per-app status, e.g. "Launching Soon". Defaults to PROJECT_STATUS. */
   status?: string;
+  /** Set for apps made for Android only. Other apps are for iOS and Android. */
+  androidOnly?: boolean;
+  /** The app's own legal pages, linked from its card and listed in sitemap.xml. */
+  legal?: { privacyHref: string; termsHref: string };
+  /** Google Play page. The button shows only when `live` is true. */
+  googlePlay?: { url: string; live: boolean };
 };
 
 export type DivisionId = "apps" | "websites" | "saas" | "retail";

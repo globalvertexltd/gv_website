@@ -482,6 +482,9 @@ gv_website/
 | Websites, SaaS and retail items | `src/features/divisions/data.ts` |
 | Contact form topics and rules | `src/features/contact/schema.ts` |
 | Privacy policy or terms | `src/app/(marketing)/privacy/page.tsx`, `src/app/(marketing)/terms/page.tsx` |
+| RemindMe privacy policy or terms | Change the text in the RemindMe project, run its `tools/make_web_pages.py`, then copy the pages here |
+| Show the RemindMe Google Play button | Set `googlePlay.live` to `true` in `src/features/apps/data.ts` |
+| AdMob seller file (`/app-ads.txt`) | `public/app-ads.txt` |
 | Table columns | `prisma/schema.prisma`, then create a migration (A5) |
 | Redirects or form limit | `docker/nginx.conf` |
 

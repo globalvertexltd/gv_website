@@ -2,12 +2,32 @@ import type { MobileApp } from "@/types";
 
 export const appCategories = [
   "All",
+  "Productivity",
   "Education & Games",
   "Health & Fitness",
   "Communication",
 ] as const;
 
 export const apps: MobileApp[] = [
+  {
+    id: "remindme",
+    name: "RemindMe",
+    category: "Productivity",
+    regions: ["UK", "US", "India"],
+    description:
+      "Reminder and to-do app with real alarms, repeating tasks, subtasks and snooze. No account needed: reminders stay on your phone, with optional backup to your own Google Drive.",
+    gradient: "from-green-600 to-green-800",
+    icon: "bell",
+    status: "Completed",
+    androidOnly: true,
+    // Fixed addresses: the app itself opens these pages.
+    legal: { privacyHref: "/privacy/mobile-app/remindme", termsHref: "/reminders/terms.html" },
+    // Change `live` to true once the app is published. This shows the Google Play button.
+    googlePlay: {
+      url: "https://play.google.com/store/apps/details?id=uk.co.globalvertex.reminders",
+      live: false,
+    },
+  },
   {
     id: "number-ninjas",
     name: "Number Ninjas",

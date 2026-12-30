@@ -12,6 +12,14 @@ const common = {
 
 export function AppIcon({ icon }: { icon: MobileApp["icon"] }) {
   switch (icon) {
+    case "bell":
+      return (
+        <svg {...common} strokeWidth="2">
+          <path d="M14 3C9.6 3 7 6.2 7 10.5V15.5L4.5 19V20H23.5V19L21 15.5V10.5C21 6.2 18.4 3 14 3Z" />
+          <path d="M11.5 23.5C12 24.7 12.9 25.3 14 25.3C15.1 25.3 16 24.7 16.5 23.5" />
+          <path d="M10.8 12.3L13.2 14.7L17.6 9.9" />
+        </svg>
+      );
     case "star":
       return (
         <svg {...common} strokeWidth="2">

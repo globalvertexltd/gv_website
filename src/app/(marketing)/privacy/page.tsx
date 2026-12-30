@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalSection, MailLink } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 import type { TocItem } from "@/types";
@@ -48,6 +49,13 @@ export default function PrivacyPage() {
           <strong>FitVertex</strong>, and <strong>Talk Vertex</strong>), commission website development services from
           us, or use our software-as-a-service (SaaS) products (including the <strong>Trend Insights Engine</strong>{" "}
           and <strong>Print-on-Demand Connector</strong>).
+        </p>
+        <p>
+          Our <strong>RemindMe</strong> app for Android has its own{" "}
+          <Link href="/privacy/mobile-app/remindme" className="font-medium text-blue-600 underline">
+            RemindMe Privacy Policy
+          </Link>
+          , which applies to that app.
         </p>
         <div className="break-anywhere space-y-1 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm">
           <p>

@@ -134,7 +134,7 @@ export default function HomePage() {
                   </span>
                   <h3 className="mt-1.5 font-display text-xl font-bold text-obsidian">{division.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-600">{division.summary}</p>
-                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${division.title}: what we're building`}>
+                  <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${division.title}: what we make`}>
                     {items.map((name) => (
                       <li
                         key={name}

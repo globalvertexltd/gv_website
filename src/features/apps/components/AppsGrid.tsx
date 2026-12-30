@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { LifeBuoy, Smartphone } from "lucide-react";
+import Link from "next/link";
+import { LifeBuoy, Play, Smartphone } from "lucide-react";
 import { StatusBadge } from "@/components/StatusBadge";
 import { EnquiryDialog } from "@/features/contact/components/EnquiryDialog";
 import { EarlyAccessDialog } from "@/features/early-access/components/EarlyAccessDialog";
@@ -66,13 +67,15 @@ export function AppsGrid({ apps }: { apps: MobileApp[] }) {
                   <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
                     <span>{app.category}</span>
                     <span aria-hidden="true">&middot;</span>
-                    <span>iOS &amp; Android</span>
+                    <span>{app.androidOnly ? "Android only" : "iOS & Android"}</span>
                   </div>
                   <h2 className="mt-1 font-display text-xl font-bold text-obsidian">{app.name}</h2>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{app.description}</p>
 
                   <div className="mt-4 flex flex-wrap items-center gap-1.5">
-                    <span className="mr-1 text-[11px] font-medium text-slate-500">Planned:</span>
+                    <span className="mr-1 text-[11px] font-medium text-slate-500">
+                      {app.googlePlay?.live ? "Available:" : "Planned:"}
+                    </span>
                     {app.regions.map((region) => (
                       <span
                         key={region}
@@ -86,14 +89,45 @@ export function AppsGrid({ apps }: { apps: MobileApp[] }) {
               </div>
 
               <div className="mt-6 space-y-3 border-t border-slate-100 pt-5">
-                <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-slate-500">
-                  <Smartphone className="size-3.5 shrink-0" aria-hidden="true" />
-                  Coming to the App Store &amp; Google Play
-                </p>
+                {app.googlePlay?.live ? (
+                  <a
+                    href={app.googlePlay.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="tap-cta flex w-full items-center justify-center gap-2 rounded-xl bg-obsidian px-4 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-600 sm:text-sm"
+                  >
+                    <Play className="size-4 shrink-0 text-emerald-400" aria-hidden="true" />
+                    <span>Get {app.name} on Google Play</span>
+                  </a>
+                ) : (
+                  <>
+                    <p className="flex items-center justify-center gap-1.5 text-center text-xs font-medium text-slate-500">
+                      <Smartphone className="size-3.5 shrink-0" aria-hidden="true" />
+                      {app.androidOnly ? "Coming to Google Play" : "Coming to the App Store & Google Play"}
+                    </p>
+                    <EarlyAccessDialog appName={app.name} androidOnly={app.androidOnly} status={app.status} />
+                  </>
+                )}
 
-                <EarlyAccessDialog appName={app.name} />
-
-                <div className="flex justify-center text-xs">
+                <div className="flex flex-wrap items-center justify-center gap-x-4 text-xs">
+                  {app.legal && (
+                    <>
+                      <Link
+                        href={app.legal.privacyHref}
+                        aria-label={`${app.name} Privacy Policy`}
+                        className="tap-target inline-flex items-center font-medium text-slate-500 hover:text-blue-600"
+                      >
+                        Privacy Policy
+                      </Link>
+                      <Link
+                        href={app.legal.termsHref}
+                        aria-label={`${app.name} Terms`}
+                        className="tap-target inline-flex items-center justify-center font-medium text-slate-500 hover:text-blue-600"
+                      >
+                        Terms
+                      </Link>
+                    </>
+                  )}
                   <EnquiryDialog
                     title={`App Support: ${app.name}`}
                     topic={`App support: ${app.name}`}

@@ -25,7 +25,7 @@ export const divisions: Division[] = [
     summary:
       "We architect and build lightweight, privacy-conscious iOS and Android applications for the UK, US, India, and EU.",
     intro:
-      "Upcoming iOS and Android software being built by Global Vertex Ltd for the Apple App Store and Google Play.",
+      "iOS and Android apps designed and built by Global Vertex Ltd. RemindMe for Android is complete, and more apps are in progress.",
     accent: {
       icon: "border-indigo-100 bg-indigo-50 text-indigo-600",
       label: "text-indigo-600",

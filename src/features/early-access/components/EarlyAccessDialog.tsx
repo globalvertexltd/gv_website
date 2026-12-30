@@ -19,7 +19,7 @@ import { Label } from "@/components/ui/label";
 import type { ActionResult } from "@/types";
 import { requestEarlyAccess } from "../actions";
 import { submitSafely } from "@/lib/submitSafely";
-import { platforms, WEB_PLATFORM } from "../schema";
+import { ANDROID_PLATFORM, platforms, WEB_PLATFORM } from "../schema";
 
 const initialState: ActionResult = { status: "idle" };
 const submitEarlyAccess = submitSafely(requestEarlyAccess);
@@ -29,9 +29,13 @@ type Props = {
   appName: string;
   /** Mobile apps ask which store; SaaS products and retail lines do not. */
   isMobileApp?: boolean;
+  /** Android-only apps do not ask which store. */
+  androidOnly?: boolean;
+  /** Status shown in the dialog. Defaults to PROJECT_STATUS. */
+  status?: string;
 };
 
-export function EarlyAccessDialog({ appName, isMobileApp = true }: Props) {
+export function EarlyAccessDialog({ appName, isMobileApp = true, androidOnly = false, status }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -43,7 +47,15 @@ export function EarlyAccessDialog({ appName, isMobileApp = true }: Props) {
 
       <DialogContent className="rounded-2xl p-6 sm:max-w-md sm:p-7">
         {/* Remount the form each time the dialog opens so it starts empty. */}
-        {open && <EarlyAccessForm appName={appName} isMobileApp={isMobileApp} setOpen={setOpen} />}
+        {open && (
+          <EarlyAccessForm
+            appName={appName}
+            isMobileApp={isMobileApp}
+            androidOnly={androidOnly}
+            status={status}
+            setOpen={setOpen}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );
@@ -52,9 +64,13 @@ export function EarlyAccessDialog({ appName, isMobileApp = true }: Props) {
 function EarlyAccessForm({
   appName,
   isMobileApp,
+  androidOnly,
+  status,
   setOpen,
-}: Required<Props> & { setOpen: (open: boolean) => void }) {
+}: Props & { setOpen: (open: boolean) => void }) {
   const uid = useId();
+  const asksPlatform = isMobileApp && !androidOnly;
+  const launchPlace = androidOnly ? " on Google Play" : isMobileApp ? " on iOS & Android" : "";
   const [state, formAction, pending] = useActionState(submitEarlyAccess, initialState);
   const emailError = state.status === "error" ? state.fieldErrors?.email?.[0] : undefined;
 
@@ -78,12 +94,10 @@ function EarlyAccessForm({
   return (
     <>
       <DialogHeader className="pr-8">
-        <StatusBadge className="w-fit" />
+        <StatusBadge label={status} className="w-fit" />
         <DialogTitle className="mt-2 font-display text-xl font-bold text-obsidian">Early Access: {appName}</DialogTitle>
         <DialogDescription className="text-xs text-slate-500">
-          {isMobileApp
-            ? `Register your email to be notified when ${appName} launches on iOS & Android.`
-            : `Register your email to be notified when ${appName} launches.`}
+          Register your email to be notified when {appName} launches{launchPlace}.
         </DialogDescription>
       </DialogHeader>
 
@@ -119,9 +133,11 @@ function EarlyAccessForm({
           )}
         </div>
 
-        {!isMobileApp && <input type="hidden" name="platform" value={WEB_PLATFORM} />}
+        {!asksPlatform && (
+          <input type="hidden" name="platform" value={androidOnly ? ANDROID_PLATFORM : WEB_PLATFORM} />
+        )}
 
-        {isMobileApp && (
+        {asksPlatform && (
           <div className="space-y-1.5">
             <Label
               htmlFor={`${uid}-platform`}

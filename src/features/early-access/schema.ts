@@ -2,10 +2,13 @@ import { z } from "@/lib/zod";
 import { appNames } from "@/features/apps/data";
 import { projects } from "@/features/divisions/data";
 
+/** Also sent for Android-only apps, where there is no store to choose. */
+export const ANDROID_PLATFORM = "Android (Google Play)";
+
 export const platforms = [
   { value: "iOS & Android", label: "Both iOS & Android" },
   { value: "iOS (Apple App Store)", label: "iOS (Apple App Store)" },
-  { value: "Android (Google Play)", label: "Android (Google Play)" },
+  { value: ANDROID_PLATFORM, label: "Android (Google Play)" },
 ] as const;
 
 /** Sent for SaaS products and retail lines, where no app platform is asked. */

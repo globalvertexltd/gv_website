@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { LegalPage, LegalSection, MailLink } from "@/components/legal/LegalPage";
 import { site } from "@/lib/site";
 import type { TocItem } from "@/types";
@@ -67,6 +68,13 @@ export default function TermsPage() {
           non-exclusive, non-transferable, revocable licence to use the software for personal, non-commercial use in
           accordance with the applicable store&apos;s standard End User Licence Agreement (EULA). In-app purchases and
           subscriptions are billed and managed directly by Apple or Google.
+        </p>
+        <p>
+          Our <strong>RemindMe</strong> app for Android has its own{" "}
+          <Link href="/reminders/terms.html" className="font-medium text-blue-600 underline">
+            RemindMe Terms of Use
+          </Link>
+          , which apply to that app.
         </p>
       </LegalSection>
 

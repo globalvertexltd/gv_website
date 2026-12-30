@@ -183,4 +183,5 @@ The database has no published port, so only the other containers can reach it. A
 - Set `NEXT_PUBLIC_SITE_URL` to the real domain.
 - Have the Privacy Policy and Terms reviewed by a solicitor. The website-development and SaaS sections (and the retention periods in Privacy section 9) are reasonable starting points, not legal advice.
 - Set up regular database backups (`mysqldump` from the `db` container, copied off the server).
+- When RemindMe is live on Google Play, set `googlePlay.live` to `true` in `src/features/apps/data.ts`. This shows its Google Play button.
 - When an app, site or product launches, change `PROJECT_STATUS` in `src/lib/site.ts` (or give that item its own status).
