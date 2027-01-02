@@ -33,7 +33,7 @@ export default function PrivacyPage() {
       badges={
         <>
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
-            Updated: December 2026
+            Updated: January 2027
           </span>
           <span className="rounded-full border border-slate-200 bg-slate-100 px-2.5 py-1 font-mono text-xs text-slate-600">
             UK &middot; EU &middot; US &middot; India
@@ -51,11 +51,12 @@ export default function PrivacyPage() {
           and <strong>Print-on-Demand Connector</strong>).
         </p>
         <p>
-          Our <strong>RemindMe</strong> app for Android has its own{" "}
+          Our <strong>RemindMe</strong> app for Android shows ads from Google AdMob and has its own{" "}
           <Link href="/privacy/mobile-app/remindme" className="font-medium text-blue-600 underline">
             RemindMe Privacy Policy
           </Link>
-          , which applies to that app.
+          . If this page and that policy differ, including about ads and the legal basis for them, the RemindMe
+          Privacy Policy applies to that app.
         </p>
         <div className="break-anywhere space-y-1 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs sm:text-sm">
           <p>
@@ -84,7 +85,13 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Device &amp; Diagnostics Data:</strong> Operating system version, device model, app version, crash
-            logs, and anonymised performance telemetry used strictly to maintain app stability.
+            logs, and anonymised performance telemetry used strictly to maintain app stability. In RemindMe,
+            Google&apos;s ads service also collects device, diagnostic and advertising data to show and measure ads
+            and to prevent fraud, as the{" "}
+            <Link href="/privacy/mobile-app/remindme" className="font-medium text-blue-600 underline">
+              RemindMe Privacy Policy
+            </Link>{" "}
+            explains.
           </li>
           <li>
             <strong>Store &amp; Purchase Receipts:</strong> Non-financial transaction tokens provided by Apple App Store
@@ -221,10 +228,22 @@ export default function PrivacyPage() {
           Virginia, Colorado, Connecticut, or Texas):
         </p>
         <ul className="list-disc space-y-1.5 pl-5">
-          <li>
-            <strong>No Sale or Cross-Context Behavioural Sharing:</strong> {site.name} does <strong>not</strong> sell
-            your personal information and does not share personal information for cross-context behavioural
-            advertising.
+          <li className="space-y-2">
+            <p>
+              <strong>Sale and Sharing of Personal Information:</strong> {site.name} does not sell your personal
+              information for money. Except for ads in our RemindMe app, we do not share personal information for
+              cross-context behavioural advertising.
+            </p>
+            <p>
+              RemindMe shows ads from Google AdMob. Google&apos;s ads service collects and shares data such as the
+              advertising ID of your device, your approximate location and how you use the ad. Under some US state
+              laws, this may count as a &quot;sale&quot; or &quot;sharing&quot; of personal information, or as
+              targeted advertising. The{" "}
+              <Link href="/privacy/mobile-app/remindme" className="font-medium text-blue-600 underline">
+                RemindMe Privacy Policy
+              </Link>{" "}
+              explains this and how to opt out.
+            </p>
           </li>
           <li>
             <strong>Your US Privacy Rights:</strong> You have the right to know/access the categories and specific
